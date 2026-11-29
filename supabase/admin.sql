@@ -266,7 +266,7 @@ SELECT * FROM (VALUES
    'Laboratorium Informatika Universitas Ahmad Dahlan (UAD)',
    'Yogyakarta, Indonesia', 'Sep 2023 – Feb 2024', 'asprak',
    ARRAY['Membimbing mahasiswa tahun pertama dalam memahami logika dasar pemrograman dan penyelesaian kasus praktikum di laboratorium.']::text[],
-   NULL::text, 7),
+   'https://drive.google.com/file/d/10TUF38EHKtdnNY5M0E-pxAi50O8WJq3_/view?usp=sharing'::text, 7),
   ('Leader of KKN Team — KKN Reguler 145 VII.B.3',
    'Universitas Ahmad Dahlan (Lembah Merapi Camp & Girikerto)',
    'Sleman, DI Yogyakarta', 'Jul 2025 – Sep 2025', 'organization',

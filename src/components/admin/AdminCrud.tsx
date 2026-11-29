@@ -191,7 +191,7 @@ export default function AdminCrud({ config }: { config: CrudConfig }) {
                       </p>
                     )}
                     {config.bodyKey && row[config.bodyKey] && (
-                      <p className="mt-2 text-sm text-neutral-800 whitespace-pre-wrap break-words">
+                      <p className="mt-2 text-sm text-neutral-800 whitespace-pre-wrap break-words text-justify">
                         {String(row[config.bodyKey])}
                       </p>
                     )}

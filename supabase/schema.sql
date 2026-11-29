@@ -146,12 +146,12 @@ VALUES
     'Integrasi & Visualisasi Data Cuaca BMKG',
     'cuaca-bmkg',
     'Data & API',
-    'Proyek eksplorasi dan integrasi data terbuka cuaca serta meteorologi dari BMKG untuk pemantauan dan visualisasi prakiraan cuaca secara terstruktur (Repositori saat ini berstatus Private).',
-    'Private Repository',
+    'Proyek eksplorasi dan integrasi data terbuka cuaca serta meteorologi dari BMKG untuk pemantauan dan visualisasi prakiraan cuaca secara terstruktur.',
+    'Integrasi Open Data BMKG',
     ARRAY['Python', 'REST API', 'BMKG Open Data', 'Data Visualization'],
     'https://github.com/Narendra238/cuacaBMKG',
-    true,
     false,
+    true,
     '2026',
     6
   ),
@@ -164,7 +164,7 @@ VALUES
     ARRAY['Python', 'Pillow (PIL)', 'qrcode', 'CLI Automation'],
     'https://github.com/Narendra238/QR-CODE',
     false,
-    false,
+    true,
     '2026',
     7
   ),
@@ -177,7 +177,10 @@ VALUES
     ARRAY['Python', 'Computational Physics', 'CLI'],
     'https://github.com/Narendra238/KalkulatorFisikaSmaNih',
     false,
-    false,
+    true,
+    '2023',
+    8
+  )
     '2023',
     8
   )
@@ -234,10 +237,10 @@ VALUES
     5
   ),
   (
-    'Introductory Data Analytics Certified Online Course',
-    'RevoU',
+    'Sertifikasi Kompetensi — Associate Data Science',
+    'Badan Nasional Sertifikasi Profesi (BNSP) • LSP P1 UAD',
     '2026',
-    'Data Analytics',
+    'Sertifikasi Profesi',
     'ADS20261030_10412097',
     'https://drive.google.com/file/d/1cSBMtIR0U1pB1hBThc_ZthnnMhgyNbFj/view?usp=sharing',
     6
@@ -277,4 +280,13 @@ VALUES
     'NIM 2200018238',
     'https://drive.google.com/file/d/1r9DL5CLFhICs7mgOZ2d9STwfb8dwvOlZ/view?usp=sharing',
     10
+  ),
+  (
+    'Sertifikat Asisten Praktikum — Dasar Pemrograman',
+    'Laboratorium Informatika Universitas Ahmad Dahlan',
+    '2024',
+    'Asisten Praktikum',
+    'NIM 2200018238',
+    'https://drive.google.com/file/d/10TUF38EHKtdnNY5M0E-pxAi50O8WJq3_/view?usp=sharing',
+    11
   );

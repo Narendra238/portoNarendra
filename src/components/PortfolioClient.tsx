@@ -182,8 +182,6 @@ export default function PortfolioClient({
       {/* Top Concept & Color Bar Indicator */}
       <div className="max-w-6xl mx-auto mb-3 flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-neutral-600 px-1">
         <div className="flex items-center gap-2">
-          <span className="inline-block w-2.5 h-2.5 rounded-full bg-[#00D800] animate-pulse border border-neutral-900" />
-          <span className="font-semibold text-neutral-900">WIREFRAME CONCEPT EDITION</span>
           <span className="hidden sm:inline">•</span>
           <span className="hidden sm:inline">
             DB:{" "}
@@ -192,20 +190,6 @@ export default function PortfolioClient({
             ) : (
               <span className="text-neutral-700 font-semibold">Supabase Ready (Seed Active)</span>
             )}
-          </span>
-        </div>
-        <div className="flex items-center gap-3">
-          <span className="flex items-center gap-1">
-            <span className="w-3 h-3 inline-block bg-[#2CBC2C] border border-neutral-900" />
-            #2CBC2C
-          </span>
-          <span className="flex items-center gap-1">
-            <span className="w-3 h-3 inline-block bg-[#00D800] border border-neutral-900" />
-            #00D800
-          </span>
-          <span className="flex items-center gap-1">
-            <span className="w-3 h-3 inline-block bg-[#F5F5F5] border border-neutral-900" />
-            #F5F5F5
           </span>
         </div>
       </div>
@@ -362,7 +346,7 @@ export default function PortfolioClient({
           </div>
 
           {/* Subtitle / Bio paragraph */}
-          <p className="mt-4 text-sm sm:text-base text-neutral-700 max-w-2xl mx-auto leading-relaxed">
+          <p className="mt-4 text-sm sm:text-base text-neutral-700 max-w-2xl mx-auto leading-relaxed text-justify">
             {bioLang === "id" ? profile.summary : profile.summaryEn}
           </p>
 
@@ -375,17 +359,15 @@ export default function PortfolioClient({
               <span>GET STARTED • EXPLORE PROJECTS</span>
               <ArrowUpRight className="w-4 h-4" />
             </a>
-            {profile.sklUrl && (
-              <a
-                href={profile.sklUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-6 py-3.5 bg-white hover:bg-[#00D800]/20 text-neutral-900 font-black text-xs sm:text-sm uppercase tracking-wider border-2 border-neutral-900 shadow-[4px_4px_0px_0px_#141414] transition-all inline-flex items-center gap-2"
-              >
-                <FileText className="w-4 h-4 text-[#2CBC2C]" />
-                <span>LIHAT SKL (IPK {profile.gpa})</span>
-              </a>
-            )}
+            <a
+              href="https://github.com/Narendra238"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-6 py-3.5 bg-white hover:bg-[#00D800]/20 text-neutral-900 font-black text-xs sm:text-sm uppercase tracking-wider border-2 border-neutral-900 shadow-[4px_4px_0px_0px_#141414] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all inline-flex items-center gap-2"
+            >
+              <Github className="w-4 h-4 text-neutral-900" />
+              <span>LIHAT GITHUB</span>
+            </a>
           </div>
 
           {/* Quick Key Metrics Bar */}
@@ -398,7 +380,7 @@ export default function PortfolioClient({
             </div>
             <div className="p-3.5 text-center">
               <div className="text-xl sm:text-2xl font-black text-neutral-900">
-                {initialProjects.length} Repos
+                {initialProjects.length} Repositori
               </div>
               <div className="text-[11px] font-mono uppercase text-neutral-600 mt-0.5">
                 AI, Laravel, Next.js & Python
@@ -461,7 +443,7 @@ export default function PortfolioClient({
                   </div>
 
                   {/* Wireframe description lines */}
-                  <p className="text-xs sm:text-sm text-neutral-700 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-neutral-700 leading-relaxed text-justify">
                     {srv.description}
                   </p>
                 </div>
@@ -573,7 +555,7 @@ export default function PortfolioClient({
                     <h4 className="mt-4 font-black text-base sm:text-lg leading-snug text-neutral-900">
                       {project.title}
                     </h4>
-                    <p className="mt-2 text-xs sm:text-sm text-neutral-700 leading-relaxed">
+                    <p className="mt-2 text-xs sm:text-sm text-neutral-700 leading-relaxed text-justify">
                       {project.description}
                     </p>
                   </div>
@@ -657,7 +639,7 @@ export default function PortfolioClient({
                     {profile.degree} • GPA {profile.gpa}
                   </div>
                   <p className="text-xs font-mono text-neutral-600">{profile.period}</p>
-                  <p className="text-xs text-neutral-700 leading-relaxed">{profile.academicFocus}</p>
+                  <p className="text-xs text-neutral-700 leading-relaxed text-justify">{profile.academicFocus}</p>
                 </div>
               </div>
 
@@ -667,7 +649,7 @@ export default function PortfolioClient({
                   <div className="text-[10px] font-mono font-bold uppercase text-[#2CBC2C]">
                     UNDERGRADUATE THESIS (SKRIPSI S1)
                   </div>
-                  <p className="mt-1 text-xs sm:text-sm font-bold text-neutral-900 leading-snug">
+                  <p className="mt-1 text-xs sm:text-sm font-bold text-neutral-900 leading-snug text-justify">
                     &ldquo;{profile.thesis}&rdquo;
                   </p>
                 </div>
@@ -676,7 +658,7 @@ export default function PortfolioClient({
                   <div className="text-[10px] font-mono font-bold uppercase text-[#2CBC2C]">
                     MSIB BATCH 7 REPORT (KAMPUS MERDEKA • CELERATES)
                   </div>
-                  <p className="mt-1 text-xs sm:text-sm font-bold text-neutral-900 leading-snug">
+                  <p className="mt-1 text-xs sm:text-sm font-bold text-neutral-900 leading-snug text-justify">
                     &ldquo;{profile.msibReport}&rdquo;
                   </p>
                 </div>
@@ -693,7 +675,7 @@ export default function PortfolioClient({
                   <p className="mt-1 text-xs sm:text-sm font-black text-neutral-900">
                     {profile.currentRoleTitle}
                   </p>
-                  <p className="mt-1 text-xs text-neutral-700">{profile.currentRoleDesc}</p>
+                  <p className="mt-1 text-xs text-neutral-700 text-justify">{profile.currentRoleDesc}</p>
                 </div>
               </div>
             </div>
@@ -850,7 +832,7 @@ export default function PortfolioClient({
 
                         <ul className="mt-2.5 space-y-1 text-xs text-neutral-700 list-disc list-inside">
                           {exp.description.map((item, i) => (
-                            <li key={i} className="leading-relaxed">
+                            <li key={i} className="leading-relaxed text-justify">
                               {item}
                             </li>
                           ))}
@@ -882,7 +864,7 @@ export default function PortfolioClient({
               <h2 className="mt-2 text-2xl font-black uppercase tracking-tight">
                 ABOUT & SOCIAL ECOSYSTEM
               </h2>
-              <p className="mt-2 text-xs sm:text-sm text-neutral-700 leading-relaxed">
+              <p className="mt-2 text-xs sm:text-sm text-neutral-700 leading-relaxed text-justify">
                 Selain mengembangkan sistem AI, analisis data, dan aplikasi web di{" "}
                 <strong>Yogyakarta</strong>, saya aktif berkolaborasi dalam riset akademik,
                 mengajar di Laboratorium Informatika UAD, serta berbagi aktivitas olahraga &
@@ -1109,7 +1091,7 @@ export default function PortfolioClient({
                     key={entry.id}
                     className="p-4 bg-white border-2 border-neutral-900 shadow-[4px_4px_0px_0px_#141414] hover:shadow-[4px_4px_0px_0px_#2CBC2C] transition-all flex flex-col justify-between"
                   >
-                    <p className="text-sm text-neutral-800 leading-relaxed whitespace-pre-wrap break-words">
+                    <p className="text-sm text-neutral-800 leading-relaxed whitespace-pre-wrap break-words text-justify">
                       &ldquo;{entry.message}&rdquo;
                     </p>
                     <div className="mt-3 pt-3 border-t-2 border-dashed border-neutral-300 flex items-center justify-between gap-2">

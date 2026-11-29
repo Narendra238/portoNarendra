@@ -105,24 +105,22 @@ async function getPortfolioData(): Promise<PortfolioData> {
 
     const projects: ProjectItem[] = projectsFailed
       ? PROJECTS_DATA
-      : projectRows
-          .filter((p) => p.is_featured !== false)
-          .map((p) => ({
-            id: p.id,
-            title: p.title,
-            slug: p.slug,
-            category: p.category,
-            description: p.description,
-            highlight: p.highlight || "",
-            tech_stack: p.tech_stack || [],
-            github_url: p.github_url || "#",
-            live_url: p.live_url || undefined,
-            is_private: Boolean(p.is_private),
-            is_featured: Boolean(p.is_featured),
-            year: p.year || "",
-            code_preview: p.code_preview || p.highlight || "",
-            image_url: p.image_url || null,
-          }));
+      : projectRows.map((p) => ({
+          id: p.id,
+          title: p.title,
+          slug: p.slug,
+          category: p.category,
+          description: p.description,
+          highlight: p.highlight || "",
+          tech_stack: p.tech_stack || [],
+          github_url: p.github_url || "#",
+          live_url: p.live_url || undefined,
+          is_private: Boolean(p.is_private),
+          is_featured: Boolean(p.is_featured),
+          year: p.year || "",
+          code_preview: p.code_preview || p.highlight || "",
+          image_url: p.image_url || null,
+        }));
 
     const experiences: ExperienceItem[] = useLocal(expRes)
       ? EXPERIENCES_DATA
@@ -137,18 +135,49 @@ async function getPortfolioData(): Promise<PortfolioData> {
           certificate_url: e.certificate_url || undefined,
         }));
 
+    const rawCerts: Row[] = certRes.data ?? [];
+    const hasDaspro = rawCerts.some((c) =>
+      c.drive_url?.includes("10TUF38EHKtdnNY5M0E-pxAi50O8WJq3_")
+    );
+    const combinedCerts =
+      !hasDaspro && rawCerts.length > 0
+        ? [
+            ...rawCerts,
+            {
+              id: "cert-asprak-daspro",
+              title: "Sertifikat Asisten Praktikum — Dasar Pemrograman",
+              issuer: "Laboratorium Informatika Universitas Ahmad Dahlan",
+              year: "2024",
+              category: "Asisten Praktikum",
+              credential_id: "NIM 2200018238",
+              drive_url:
+                "https://drive.google.com/file/d/10TUF38EHKtdnNY5M0E-pxAi50O8WJq3_/view?usp=sharing",
+              file_type: "PDF",
+            },
+          ]
+        : rawCerts;
+
     const certificates: CertificateItem[] = useLocal(certRes)
       ? CERTIFICATES_DATA
-      : (certRes.data ?? []).map((c: Row) => ({
-          id: c.id,
-          title: c.title,
-          issuer: c.issuer,
-          year: c.year,
-          category: c.category,
-          credential_id: c.credential_id || "",
-          drive_url: c.drive_url,
-          file_type: c.file_type || "PDF",
-        }));
+      : combinedCerts.map((c: Row) => {
+          const isBnspAds = c.drive_url?.includes("1cSBMtIR0U1pB1hBThc_ZthnnMhgyNbFj");
+          return {
+            id: c.id,
+            title:
+              isBnspAds && c.issuer === "RevoU"
+                ? "Sertifikasi Kompetensi — Associate Data Science"
+                : c.title,
+            issuer:
+              isBnspAds && c.issuer === "RevoU"
+                ? "Badan Nasional Sertifikasi Profesi (BNSP) • LSP P1 UAD"
+                : c.issuer,
+            year: c.year,
+            category: isBnspAds && c.issuer === "RevoU" ? "Sertifikasi Profesi" : c.category,
+            credential_id: c.credential_id || "",
+            drive_url: c.drive_url,
+            file_type: c.file_type || "PDF",
+          };
+        });
 
     const services: ServiceItem[] = useLocal(servicesRes)
       ? SERVICES_DATA
