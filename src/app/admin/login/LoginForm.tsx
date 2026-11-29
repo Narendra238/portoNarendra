@@ -25,7 +25,14 @@ export default function LoginForm({ next }: { next: string }) {
     });
 
     if (error) {
-      setError("Email atau password salah.");
+      console.error("Supabase Login Error:", error);
+      if (error.message.toLowerCase().includes("email not confirmed")) {
+        setError("Email belum dikonfirmasi. Cek inbox email Anda atau buat user dengan opsi 'Auto Confirm User' di Supabase.");
+      } else if (error.message.toLowerCase().includes("invalid login credentials")) {
+        setError("Email atau password salah. Pastikan user sudah dibuat di Dashboard Supabase (Authentication > Users).");
+      } else {
+        setError(error.message || "Email atau password salah.");
+      }
       setLoading(false);
       return;
     }
