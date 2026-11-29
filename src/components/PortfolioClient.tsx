@@ -94,6 +94,12 @@ export default function PortfolioClient({
     setTimeout(() => setCopiedEmail(false), 2500);
   };
 
+  const ijazahMailtoUrl = `mailto:${PROFILE_DATA.email}?subject=${encodeURIComponent(
+    "Permohonan Akses Dokumen Ijazah - Muhammad Narendra Hawari"
+  )}&body=${encodeURIComponent(
+    "Halo Muhammad Narendra Hawari,\n\nSaya bermaksud untuk meminta izin dan akses resmi ke dokumen Ijazah / Transkrip Akademik S1 Informatika Universitas Ahmad Dahlan Anda untuk keperluan verifikasi berkas / rekrutmen:\n\n- Nama Pemohon / Instansi:\n- Posisi / Keperluan:\n- Kontak Balasan:\n\nTerima kasih."
+  )}`;
+
   const handleContactSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!contactEmail.trim() || !contactMessage.trim()) return;
@@ -664,12 +670,12 @@ export default function PortfolioClient({
             <div className="mt-6 pt-4 border-t-2 border-dashed border-neutral-400 flex items-center justify-between text-xs font-mono">
               <span>VERIFIED CREDENTIALS</span>
               <a
-                href="https://drive.google.com/file/d/1n5wUt-bFMEKpgcqa1V1iFBaSrfzuR-HV/view?usp=sharing"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-bold text-[#2CBC2C] hover:underline inline-flex items-center gap-1"
+                href={ijazahMailtoUrl}
+                className="font-bold text-[#2CBC2C] hover:underline inline-flex items-center gap-1.5"
+                title="Kirim email permohonan akses dokumen Ijazah"
               >
-                <span>Buka Surat Keterangan Lulus</span>
+                <Mail className="w-3.5 h-3.5" />
+                <span>Ijazah (Request Akses)</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
               </a>
             </div>
