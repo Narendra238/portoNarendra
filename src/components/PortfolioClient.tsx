@@ -612,7 +612,7 @@ export default function PortfolioClient({
             <div>
               <div className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-[#2CBC2C] text-white border border-neutral-900 text-[11px] font-mono font-bold uppercase mb-4">
                 <GraduationCap className="w-3.5 h-3.5" />
-                <span>ACADEMIC & GOVTECH PROFILE</span>
+                <span>ACADEMIC PROFILE</span>
               </div>
 
               {/* Wireframe Layout: Square Photo on Left + Text Lines Beside It */}
@@ -627,7 +627,7 @@ export default function PortfolioClient({
                     priority
                   />
                   <div className="absolute bottom-0 inset-x-0 bg-neutral-900/90 text-[#00D800] text-[10px] font-mono font-bold text-center py-0.5">
-                    NIM {profile.nim}
+                    Muhammad Narendra Hawari,S.Kom
                   </div>
                 </div>
 
