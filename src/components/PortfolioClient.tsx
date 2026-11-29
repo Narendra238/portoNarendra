@@ -918,8 +918,8 @@ export default function PortfolioClient({
             {/* Architectural Wireframe Map Visual + Embedded Interactive Map */}
             <div className="relative h-64 sm:h-72 border-2 border-neutral-900 bg-white shadow-[4px_4px_0px_0px_#141414] overflow-hidden">
               <iframe
-                title="Lokasi Muhammad Narendra Hawari - Kota Yogyakarta"
-                src="https://www.openstreetmap.org/export/embed.html?bbox=110.3300%2C-7.8300%2C110.4100%2C-7.7700&layer=mapnik&marker=-7.7956%2C110.3695"
+                title="Lokasi Muhammad Narendra Hawari - Umbulharjo, Kota Yogyakarta"
+                src="https://www.openstreetmap.org/export/embed.html?bbox=110.3700%2C-7.8350%2C110.4050%2C-7.7950&layer=mapnik&marker=-7.8144%2C110.3874"
                 className="w-full h-full grayscale contrast-125 opacity-85"
                 loading="lazy"
               />
@@ -932,7 +932,7 @@ export default function PortfolioClient({
                   </div>
                   <div>
                     <div className="text-xs font-black uppercase">
-                      Kota Yogyakarta, DI Yogyakarta
+                      Umbulharjo, Kota Yogyakarta, DI Yogyakarta
                     </div>
                     <div className="text-[11px] font-mono text-neutral-600">
                       Available for Onsite, Hybrid & Remote Collaboration
@@ -940,7 +940,7 @@ export default function PortfolioClient({
                   </div>
                 </div>
                 <a
-                  href="https://maps.google.com/?q=Kota+Yogyakarta,Daerah+Istimewa+Yogyakarta"
+                  href="https://maps.google.com/?q=Umbulharjo,+Kota+Yogyakarta,+Daerah+Istimewa+Yogyakarta"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="px-3 py-1.5 bg-[#2CBC2C] hover:bg-[#00D800] text-white hover:text-neutral-950 border border-neutral-900 font-mono text-[11px] font-bold uppercase shrink-0"
