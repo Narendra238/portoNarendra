@@ -30,8 +30,9 @@ import {
 } from "lucide-react";
 import { supabase, isSupabaseConfigured } from "@/lib/supabase";
 import {
-  PROFILE_DATA,
-  SERVICES_DATA,
+  ProfileItem,
+  ServiceItem,
+  GuestbookItem,
   ProjectItem,
   ExperienceItem,
   CertificateItem,
@@ -39,6 +40,9 @@ import {
 } from "@/data/portfolio";
 
 interface PortfolioClientProps {
+  profile: ProfileItem;
+  services: ServiceItem[];
+  guestbook: GuestbookItem[];
   initialProjects: ProjectItem[];
   initialExperiences: ExperienceItem[];
   initialCertificates: CertificateItem[];
@@ -47,6 +51,9 @@ interface PortfolioClientProps {
 }
 
 export default function PortfolioClient({
+  profile,
+  services,
+  guestbook,
   initialProjects,
   initialExperiences,
   initialCertificates,
@@ -64,6 +71,7 @@ export default function PortfolioClient({
   const [contactName, setContactName] = useState("");
   const [contactEmail, setContactEmail] = useState("");
   const [contactMessage, setContactMessage] = useState("");
+  const [showInGuestbook, setShowInGuestbook] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<{
     type: "success" | "info" | "error";
@@ -72,11 +80,15 @@ export default function PortfolioClient({
 
   const categories = [
     "ALL",
-    "AI & Data Science",
-    "Full-Stack Web",
-    "Data & API",
-    "Utility & Automation",
+    ...Array.from(new Set(initialProjects.map((p) => p.category).filter(Boolean))),
   ];
+
+  const aspraksCount = initialExperiences.filter((e) => e.type === "asprak").length;
+  const mapSrc = `https://www.openstreetmap.org/export/embed.html?bbox=${profile.mapLng - 0.0175}%2C${
+    profile.mapLat - 0.02
+  }%2C${profile.mapLng + 0.0175}%2C${profile.mapLat + 0.02}&layer=mapnik&marker=${profile.mapLat}%2C${
+    profile.mapLng
+  }`;
 
   const filteredProjects =
     selectedCategory === "ALL"
@@ -89,12 +101,12 @@ export default function PortfolioClient({
       : initialExperiences.filter((e) => e.type === expFilter);
 
   const handleCopyEmail = () => {
-    navigator.clipboard.writeText(PROFILE_DATA.email);
+    navigator.clipboard.writeText(profile.email);
     setCopiedEmail(true);
     setTimeout(() => setCopiedEmail(false), 2500);
   };
 
-  const ijazahMailtoUrl = `mailto:${PROFILE_DATA.email}?subject=${encodeURIComponent(
+  const ijazahMailtoUrl = `mailto:${profile.email}?subject=${encodeURIComponent(
     "Permohonan Akses Dokumen Ijazah - Muhammad Narendra Hawari"
   )}&body=${encodeURIComponent(
     "Halo Muhammad Narendra Hawari,\n\nSaya bermaksud untuk meminta izin dan akses resmi ke dokumen Ijazah / Transkrip Akademik S1 Informatika Universitas Ahmad Dahlan Anda untuk keperluan verifikasi berkas / rekrutmen:\n\n- Nama Pemohon / Instansi:\n- Posisi / Keperluan:\n- Kontak Balasan:\n\nTerima kasih."
@@ -120,16 +132,30 @@ export default function PortfolioClient({
 
         if (error) throw error;
 
+        // Opsional: pengunjung minta pesannya tampil di Buku Tamu (menunggu persetujuan admin)
+        if (showInGuestbook) {
+          const { error: guestError } = await supabase.from("guestbook").insert([
+            {
+              name: (contactName.trim() || "Pengunjung").slice(0, 80),
+              message: contactMessage.trim().slice(0, 500),
+            },
+          ]);
+          if (guestError) throw guestError;
+        }
+
         setSubmitStatus({
           type: "success",
-          text: "Pesan berhasil disimpan ke database Supabase! Terima kasih telah menghubungi Narendra.",
+          text: showInGuestbook
+            ? "Pesan terkirim! Pesan buku tamu kamu akan tampil setelah disetujui admin. Terima kasih!"
+            : "Pesan berhasil terkirim! Terima kasih telah menghubungi Narendra.",
         });
+        setShowInGuestbook(false);
         setContactName("");
         setContactEmail("");
         setContactMessage("");
       } else {
         // Fallback: open pre-filled email client and notify user
-        const mailtoUrl = `mailto:${PROFILE_DATA.email}?subject=${encodeURIComponent(
+        const mailtoUrl = `mailto:${profile.email}?subject=${encodeURIComponent(
           `[Portfolio Inquiry] dari ${contactName || contactEmail}`
         )}&body=${encodeURIComponent(
           `Halo Narendra,\n\n${contactMessage}\n\n---\nPengirim: ${contactName || "-"}\nEmail: ${contactEmail}`
@@ -144,7 +170,7 @@ export default function PortfolioClient({
       const msg = err instanceof Error ? err.message : "Gagal mengirim pesan";
       setSubmitStatus({
         type: "error",
-        text: `Catatan: ${msg}. Silakan hubungi langsung melalui email ${PROFILE_DATA.email}.`,
+        text: `Catatan: ${msg}. Silakan hubungi langsung melalui email ${profile.email}.`,
       });
     } finally {
       setIsSubmitting(false);
@@ -198,7 +224,7 @@ export default function PortfolioClient({
             </div>
             <div>
               <span className="font-black text-lg sm:text-xl tracking-tight block leading-none">
-                {PROFILE_DATA.shortName}
+                {profile.shortName}
               </span>
               <span className="text-[11px] font-mono text-neutral-600 block mt-0.5">
                 INFORMATICS • DATA & AI
@@ -294,19 +320,19 @@ export default function PortfolioClient({
             <span className="px-1.5 py-0.5 bg-[#00D800] text-neutral-950 font-black">
               S.Kom.
             </span>
-            <span>BACHELOR OF INFORMATICS UAD • GPA {PROFILE_DATA.gpa}</span>
+            <span>BACHELOR OF INFORMATICS UAD • GPA {profile.gpa}</span>
             <span className="hidden sm:inline text-[#2CBC2C]">•</span>
             <span className="hidden sm:inline text-[#2CBC2C]">YOGYAKARTA, ID</span>
           </div>
 
           {/* HEADLINE */}
           <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight uppercase text-neutral-900 max-w-4xl mx-auto leading-[1.08]">
-            {PROFILE_DATA.name}
+            {profile.name}
           </h1>
 
           {/* Role Sub-headline */}
           <p className="mt-3 text-sm sm:text-base font-mono font-bold uppercase tracking-widest text-[#2CBC2C]">
-            {PROFILE_DATA.title}
+            {profile.title}
           </p>
 
           {/* Language Switcher for Summary */}
@@ -337,7 +363,7 @@ export default function PortfolioClient({
 
           {/* Subtitle / Bio paragraph */}
           <p className="mt-4 text-sm sm:text-base text-neutral-700 max-w-2xl mx-auto leading-relaxed">
-            {bioLang === "id" ? PROFILE_DATA.summary : PROFILE_DATA.summaryEn}
+            {bioLang === "id" ? profile.summary : profile.summaryEn}
           </p>
 
           {/* [GET STARTED] & Action Buttons */}
@@ -349,21 +375,23 @@ export default function PortfolioClient({
               <span>GET STARTED • EXPLORE PROJECTS</span>
               <ArrowUpRight className="w-4 h-4" />
             </a>
-            <a
-              href="https://drive.google.com/file/d/1n5wUt-bFMEKpgcqa1V1iFBaSrfzuR-HV/view?usp=sharing"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-6 py-3.5 bg-white hover:bg-[#00D800]/20 text-neutral-900 font-black text-xs sm:text-sm uppercase tracking-wider border-2 border-neutral-900 shadow-[4px_4px_0px_0px_#141414] transition-all inline-flex items-center gap-2"
-            >
-              <FileText className="w-4 h-4 text-[#2CBC2C]" />
-              <span>LIHAT SKL (IPK 3.94)</span>
-            </a>
+            {profile.sklUrl && (
+              <a
+                href={profile.sklUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-6 py-3.5 bg-white hover:bg-[#00D800]/20 text-neutral-900 font-black text-xs sm:text-sm uppercase tracking-wider border-2 border-neutral-900 shadow-[4px_4px_0px_0px_#141414] transition-all inline-flex items-center gap-2"
+              >
+                <FileText className="w-4 h-4 text-[#2CBC2C]" />
+                <span>LIHAT SKL (IPK {profile.gpa})</span>
+              </a>
+            )}
           </div>
 
           {/* Quick Key Metrics Bar */}
           <div className="mt-12 max-w-4xl mx-auto grid grid-cols-2 sm:grid-cols-4 border-2 border-neutral-900 bg-white divide-y-2 sm:divide-y-0 sm:divide-x-2 divide-neutral-900 shadow-[4px_4px_0px_0px_#2CBC2C]">
             <div className="p-3.5 text-center">
-              <div className="text-xl sm:text-2xl font-black text-[#2CBC2C]">3.94 / 4.00</div>
+              <div className="text-xl sm:text-2xl font-black text-[#2CBC2C]">{profile.gpa}</div>
               <div className="text-[11px] font-mono uppercase text-neutral-600 mt-0.5">
                 IPK S1 Informatika UAD
               </div>
@@ -377,13 +405,13 @@ export default function PortfolioClient({
               </div>
             </div>
             <div className="p-3.5 text-center">
-              <div className="text-xl sm:text-2xl font-black text-[#2CBC2C]">6 Matkul</div>
+              <div className="text-xl sm:text-2xl font-black text-[#2CBC2C]">{aspraksCount} Matkul</div>
               <div className="text-[11px] font-mono uppercase text-neutral-600 mt-0.5">
                 Asisten Praktikum Lab UAD
               </div>
             </div>
             <div className="p-3.5 text-center">
-              <div className="text-xl sm:text-2xl font-black text-neutral-900">10+ Dokumen</div>
+              <div className="text-xl sm:text-2xl font-black text-neutral-900">{initialCertificates.length} Dokumen</div>
               <div className="text-[11px] font-mono uppercase text-neutral-600 mt-0.5">
                 Sertifikat, HKI & Publikasi
               </div>
@@ -409,7 +437,7 @@ export default function PortfolioClient({
 
           {/* 3-Column Wireframe Cards for Services */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {SERVICES_DATA.map((srv) => (
+            {services.map((srv) => (
               <div
                 key={srv.code}
                 className="bg-white border-2 border-neutral-900 shadow-[4px_4px_0px_0px_#141414] flex flex-col justify-between p-5 hover:border-[#2CBC2C] transition-colors"
@@ -496,6 +524,17 @@ export default function PortfolioClient({
                   <div className="p-5">
                     {/* Wireframe Image/Preview Box on Top */}
                     <div className="h-36 border-2 border-neutral-900 bg-[#F5F5F5] relative p-3.5 flex flex-col justify-between overflow-hidden group">
+                      {/* Gambar / screenshot project (opsional, diunggah lewat admin) */}
+                      {project.image_url && (
+                        <Image
+                          src={project.image_url}
+                          alt={project.title}
+                          fill
+                          sizes="(min-width: 1024px) 33vw, 100vw"
+                          className="object-cover opacity-50"
+                        />
+                      )}
+
                       {/* Architectural Diagonal Wireframe Cross Lines */}
                       <div
                         className="absolute inset-0 opacity-10 pointer-events-none"
@@ -598,31 +637,27 @@ export default function PortfolioClient({
               <div className="flex flex-col sm:flex-row gap-5 items-start">
                 <div className="w-36 h-44 sm:w-40 sm:h-48 shrink-0 border-2 border-neutral-900 bg-white shadow-[4px_4px_0px_0px_#2CBC2C] relative overflow-hidden">
                   <Image
-                    src="/profile.jpg"
-                    alt={PROFILE_DATA.name}
+                    src={profile.photoUrl || "/profile.jpg"}
+                    alt={profile.name}
                     fill
                     sizes="160px"
                     className="object-cover object-top"
                     priority
                   />
                   <div className="absolute bottom-0 inset-x-0 bg-neutral-900/90 text-[#00D800] text-[10px] font-mono font-bold text-center py-0.5">
-                    NIM 2200018238
+                    NIM {profile.nim}
                   </div>
                 </div>
 
                 <div className="space-y-2">
                   <h3 className="text-lg sm:text-xl font-black uppercase leading-tight">
-                    {PROFILE_DATA.university}
+                    {profile.university}
                   </h3>
                   <div className="inline-block px-2 py-0.5 bg-[#00D800] border border-neutral-900 font-mono text-xs font-black">
-                    {PROFILE_DATA.degree} • GPA {PROFILE_DATA.gpa}
+                    {profile.degree} • GPA {profile.gpa}
                   </div>
-                  <p className="text-xs font-mono text-neutral-600">{PROFILE_DATA.period}</p>
-                  <p className="text-xs text-neutral-700 leading-relaxed">
-                    Fokus riset pada penerapan <strong>K-Means Clustering</strong> dan{" "}
-                    <strong>Large Language Model (Gemini LLM)</strong> untuk otomasi bisnis dan
-                    segmentasi pelanggan.
-                  </p>
+                  <p className="text-xs font-mono text-neutral-600">{profile.period}</p>
+                  <p className="text-xs text-neutral-700 leading-relaxed">{profile.academicFocus}</p>
                 </div>
               </div>
 
@@ -633,7 +668,7 @@ export default function PortfolioClient({
                     UNDERGRADUATE THESIS (SKRIPSI S1)
                   </div>
                   <p className="mt-1 text-xs sm:text-sm font-bold text-neutral-900 leading-snug">
-                    &ldquo;{PROFILE_DATA.thesis}&rdquo;
+                    &ldquo;{profile.thesis}&rdquo;
                   </p>
                 </div>
 
@@ -642,26 +677,23 @@ export default function PortfolioClient({
                     MSIB BATCH 7 REPORT (KAMPUS MERDEKA • CELERATES)
                   </div>
                   <p className="mt-1 text-xs sm:text-sm font-bold text-neutral-900 leading-snug">
-                    &ldquo;{PROFILE_DATA.msibReport}&rdquo;
+                    &ldquo;{profile.msibReport}&rdquo;
                   </p>
                 </div>
 
                 <div className="p-3.5 bg-white border-2 border-neutral-900 shadow-[3px_3px_0px_0px_#2CBC2C]">
                   <div className="flex items-center justify-between">
                     <span className="text-[10px] font-mono font-bold uppercase text-[#2CBC2C]">
-                      CURRENT ROLE • AUG 2026 - PRESENT
+                      {profile.currentRoleLabel}
                     </span>
                     <span className="px-1.5 py-0.5 bg-[#00D800] text-neutral-950 font-mono text-[10px] font-black">
                       ACTIVE
                     </span>
                   </div>
                   <p className="mt-1 text-xs sm:text-sm font-black text-neutral-900">
-                    Intern Data Analyst — Balai Diklat Industri (BDI) Yogyakarta
+                    {profile.currentRoleTitle}
                   </p>
-                  <p className="mt-1 text-xs text-neutral-700">
-                    Kementerian Perindustrian RI (Maganghub Kemenaker Batch 1): Data Evaluation,
-                    Laravel Developer (SIDIA Kemenperin), System QA (PNBP), & Audit Aset TI BMN.
-                  </p>
+                  <p className="mt-1 text-xs text-neutral-700">{profile.currentRoleDesc}</p>
                 </div>
               </div>
             </div>
@@ -763,9 +795,9 @@ export default function PortfolioClient({
                   <div className="flex flex-wrap gap-1.5 mb-4">
                     {(
                       [
-                        { key: "all", label: "Semua (9)" },
+                        { key: "all", label: `Semua (${initialExperiences.length})` },
                         { key: "work", label: "Work & Intern" },
-                        { key: "asprak", label: "Asisten Praktikum (5)" },
+                        { key: "asprak", label: `Asisten Praktikum (${aspraksCount})` },
                         { key: "organization", label: "Leader / Organisasi" },
                       ] as const
                     ).map((f) => (
@@ -907,19 +939,19 @@ export default function PortfolioClient({
                   BASE LOCATION
                 </span>
                 <h3 className="mt-1 text-lg font-black uppercase">
-                  {PROFILE_DATA.location}
+                  {profile.location}
                 </h3>
               </div>
               <span className="text-xs font-mono font-bold text-neutral-600">
-                {PROFILE_DATA.coordinates}
+                {profile.coordinates}
               </span>
             </div>
 
             {/* Architectural Wireframe Map Visual + Embedded Interactive Map */}
             <div className="relative h-64 sm:h-72 border-2 border-neutral-900 bg-white shadow-[4px_4px_0px_0px_#141414] overflow-hidden">
               <iframe
-                title="Lokasi Muhammad Narendra Hawari - Umbulharjo, Kota Yogyakarta"
-                src="https://www.openstreetmap.org/export/embed.html?bbox=110.3700%2C-7.8350%2C110.4050%2C-7.7950&layer=mapnik&marker=-7.8144%2C110.3874"
+                title={`Lokasi ${profile.name} - ${profile.location}`}
+                src={mapSrc}
                 className="w-full h-full grayscale contrast-125 opacity-85"
                 loading="lazy"
               />
@@ -932,7 +964,7 @@ export default function PortfolioClient({
                   </div>
                   <div>
                     <div className="text-xs font-black uppercase">
-                      Umbulharjo, Kota Yogyakarta, DI Yogyakarta
+                      {profile.location}
                     </div>
                     <div className="text-[11px] font-mono text-neutral-600">
                       Available for Onsite, Hybrid & Remote Collaboration
@@ -940,7 +972,7 @@ export default function PortfolioClient({
                   </div>
                 </div>
                 <a
-                  href="https://maps.google.com/?q=Umbulharjo,+Kota+Yogyakarta,+Daerah+Istimewa+Yogyakarta"
+                  href={`https://maps.google.com/?q=${profile.mapLat},${profile.mapLng}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="px-3 py-1.5 bg-[#2CBC2C] hover:bg-[#00D800] text-white hover:text-neutral-950 border border-neutral-900 font-mono text-[11px] font-bold uppercase shrink-0"
@@ -967,12 +999,12 @@ export default function PortfolioClient({
               Tertarik berdiskusi tentang Data Science, proyek AI/LLM, atau pengembangan Web?
               Kirim pesan langsung di bawah ini atau hubungi{" "}
               <a
-                href={`mailto:${PROFILE_DATA.email}`}
+                href={`mailto:${profile.email}`}
                 className="font-bold text-[#2CBC2C] underline"
               >
-                {PROFILE_DATA.email}
+                {profile.email}
               </a>{" "}
-              ({PROFILE_DATA.phone}).
+              ({profile.phone}).
             </p>
 
             {/* Wireframe Contact Form Layout: Inputs + [SEND] Button */}
@@ -1014,6 +1046,21 @@ export default function PortfolioClient({
                   <span>{isSubmitting ? "SENDING..." : "SEND"}</span>
                 </button>
               </div>
+
+              {isSupabaseConfigured && (
+                <label className="flex items-start gap-2.5 text-xs sm:text-sm text-neutral-700 cursor-pointer select-none">
+                  <input
+                    type="checkbox"
+                    checked={showInGuestbook}
+                    onChange={(e) => setShowInGuestbook(e.target.checked)}
+                    className="mt-0.5 w-4 h-4 accent-[#2CBC2C]"
+                  />
+                  <span>
+                    Tampilkan nama &amp; pesan saya di <strong>Buku Tamu</strong> (muncul setelah
+                    disetujui admin, email tidak ditampilkan).
+                  </span>
+                </label>
+              )}
             </form>
 
             {submitStatus && (
@@ -1033,11 +1080,71 @@ export default function PortfolioClient({
         </section>
 
         {/* ------------------------------------------------------------------- */}
+        {/* GUESTBOOK: pesan pengunjung yang sudah disetujui admin               */}
+        {/* ------------------------------------------------------------------- */}
+        <section id="guestbook" className="px-5 py-10 sm:px-10 sm:py-12 bg-[#F5F5F5]">
+          <div className="max-w-5xl mx-auto">
+            <div className="text-center">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-[#00D800] border border-neutral-900 text-[11px] font-mono font-black uppercase">
+                <BookOpen className="w-3.5 h-3.5" />
+                GUESTBOOK
+              </span>
+              <h2 className="mt-2 text-2xl sm:text-3xl font-black uppercase tracking-tight">
+                BUKU TAMU
+              </h2>
+              <p className="mt-1 text-xs sm:text-sm text-neutral-600">
+                Pesan dari para pengunjung yang pernah mampir.
+              </p>
+            </div>
+
+            {guestbook.length === 0 ? (
+              <div className="mt-6 max-w-xl mx-auto p-5 bg-white border-2 border-neutral-900 shadow-[4px_4px_0px_0px_#141414] text-center text-sm text-neutral-600">
+                Belum ada pesan. Jadilah yang pertama, centang opsi &ldquo;Tampilkan di Buku
+                Tamu&rdquo; pada form Contact Us di atas.
+              </div>
+            ) : (
+              <div className="mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                {guestbook.map((entry) => (
+                  <article
+                    key={entry.id}
+                    className="p-4 bg-white border-2 border-neutral-900 shadow-[4px_4px_0px_0px_#141414] hover:shadow-[4px_4px_0px_0px_#2CBC2C] transition-all flex flex-col justify-between"
+                  >
+                    <p className="text-sm text-neutral-800 leading-relaxed whitespace-pre-wrap break-words">
+                      &ldquo;{entry.message}&rdquo;
+                    </p>
+                    <div className="mt-3 pt-3 border-t-2 border-dashed border-neutral-300 flex items-center justify-between gap-2">
+                      <span className="font-black text-xs uppercase truncate">{entry.name}</span>
+                      <span className="text-[10px] font-mono text-neutral-500 shrink-0">
+                        {new Date(entry.created_at).toLocaleDateString("id-ID", {
+                          day: "numeric",
+                          month: "short",
+                          year: "numeric",
+                          timeZone: "Asia/Jakarta",
+                        })}
+                      </span>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            )}
+
+            <div className="mt-6 text-center">
+              <a
+                href="#contact"
+                className="inline-block px-5 py-2.5 bg-[#2CBC2C] hover:bg-[#00D800] text-white hover:text-neutral-950 font-black text-xs uppercase tracking-wider border-2 border-neutral-900 shadow-[3px_3px_0px_0px_#141414] transition-all"
+              >
+                Tinggalkan Pesan
+              </a>
+            </div>
+          </div>
+        </section>
+
+        {/* ------------------------------------------------------------------- */}
         {/* FOOTER BAR                                                          */}
         {/* ------------------------------------------------------------------- */}
         <footer className="px-6 py-4 bg-neutral-900 text-[#F5F5F5] flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-mono">
           <div>
-            © {new Date().getFullYear()} <strong>{PROFILE_DATA.name}</strong> • Hosted Ready on{" "}
+            © {new Date().getFullYear()} <strong>{profile.name}</strong> • Hosted Ready on{" "}
             <span className="text-[#00D800]">Vercel</span> +{" "}
             <span className="text-[#2CBC2C]">Supabase</span>
           </div>

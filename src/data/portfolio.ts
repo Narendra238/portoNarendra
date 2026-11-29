@@ -2,7 +2,7 @@ export interface ProjectItem {
   id: string;
   title: string;
   slug: string;
-  category: "AI & Data Science" | "Full-Stack Web" | "Data & API" | "Utility & Automation";
+  category: string;
   description: string;
   highlight: string;
   tech_stack: string[];
@@ -12,6 +12,7 @@ export interface ProjectItem {
   is_featured: boolean;
   year: string;
   code_preview: string;
+  image_url?: string | null;
 }
 
 export interface ExperienceItem {
@@ -30,10 +31,10 @@ export interface CertificateItem {
   title: string;
   issuer: string;
   year: string;
-  category: "Akademik & Publikasi" | "AI & Data Science" | "Asisten Praktikum" | "HKI & Penghargaan";
+  category: string;
   credential_id: string;
   drive_url: string;
-  file_type: "PDF" | "JPG";
+  file_type: string;
 }
 
 export interface SocialItem {
@@ -43,7 +44,48 @@ export interface SocialItem {
   category: string;
 }
 
-export const PROFILE_DATA = {
+export interface ProfileItem {
+  name: string;
+  shortName: string;
+  title: string;
+  location: string;
+  coordinates: string;
+  mapLat: number;
+  mapLng: number;
+  phone: string;
+  email: string;
+  university: string;
+  degree: string;
+  period: string;
+  gpa: string;
+  nim: string;
+  summary: string;
+  summaryEn: string;
+  academicFocus: string;
+  thesis: string;
+  msibReport: string;
+  currentRoleLabel: string;
+  currentRoleTitle: string;
+  currentRoleDesc: string;
+  sklUrl: string;
+  photoUrl: string;
+}
+
+export interface ServiceItem {
+  code: string;
+  title: string;
+  description: string;
+  tags: string[];
+}
+
+export interface GuestbookItem {
+  id: string;
+  name: string;
+  message: string;
+  created_at: string;
+}
+
+export const PROFILE_DATA: ProfileItem = {
   name: "MUHAMMAD NARENDRA HAWARI",
   shortName: "NARENDRA.238",
   title: "Data Scientist • AI/LLM Engineer • Full-Stack Web Developer",
@@ -63,11 +105,17 @@ export const PROFILE_DATA = {
     "Development of a K-Means and Large Language Model-Based Chatbot for Business Owners at Hashsky Motor Rental Yogyakarta",
   msibReport:
     "Integrating K-Means and Gemini LLM for Coffee Shop Customer Segmentation",
-  colors: {
-    primary: "#2CBC2C",
-    accent: "#00D800",
-    base: "#F5F5F5",
-  },
+  mapLat: -7.8144,
+  mapLng: 110.3874,
+  nim: "2200018238",
+  academicFocus:
+    "Fokus riset pada penerapan K-Means Clustering dan Large Language Model (Gemini LLM) untuk otomasi bisnis dan segmentasi pelanggan.",
+  currentRoleLabel: "CURRENT ROLE • AUG 2026 - PRESENT",
+  currentRoleTitle: "Intern Data Analyst — Balai Diklat Industri (BDI) Yogyakarta",
+  currentRoleDesc:
+    "Kementerian Perindustrian RI (Maganghub Kemenaker Batch 1): Data Evaluation, Laravel Developer (SIDIA Kemenperin), System QA (PNBP), & Audit Aset TI BMN.",
+  sklUrl: "https://drive.google.com/file/d/1n5wUt-bFMEKpgcqa1V1iFBaSrfzuR-HV/view?usp=sharing",
+  photoUrl: "/profile.jpg",
 };
 
 export const SERVICES_DATA = [
