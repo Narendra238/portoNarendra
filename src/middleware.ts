@@ -2,6 +2,7 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
 const LOGIN_PATH = "/admin/login";
+const RESET_PASSWORD_PATH = "/admin/reset-password";
 
 function redirectTo(
   request: NextRequest,
@@ -51,7 +52,12 @@ export async function middleware(request: NextRequest) {
     data: { user },
   } = await supabase.auth.getUser();
 
+  const isResetPasswordPage = request.nextUrl.pathname === RESET_PASSWORD_PATH;
+
   if (!user && !isLoginPage) {
+    if (isResetPasswordPage) {
+      return redirectTo(request, response, LOGIN_PATH, "?error=reset_link_invalid");
+    }
     const next = request.nextUrl.pathname + request.nextUrl.search;
     return redirectTo(request, response, LOGIN_PATH, `?next=${encodeURIComponent(next)}`);
   }
