@@ -73,7 +73,7 @@ export default function LoginForm({
     setNotice("");
 
     const supabase = createClient();
-    const redirectTo = `${window.location.origin}/auth/callback?next=/admin/reset-password`;
+    const redirectTo = `${window.location.origin}/auth/callback`;
     const { error } = await supabase.auth.resetPasswordForEmail(trimmedEmail, {
       redirectTo,
     });
