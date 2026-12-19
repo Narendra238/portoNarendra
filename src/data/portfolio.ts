@@ -98,7 +98,7 @@ export const PROFILE_DATA: ProfileItem = {
   period: "Sep 2022 – Jun 2026",
   gpa: "3.94 / 4.00",
   summary:
-    "Lulusan S1 Informatika Universitas Ahmad Dahlan (IPK 3.94/4.00) dengan spesialisasi Data Science, Large Language Model (LLM), dan pengembangan web Full-Stack. Memiliki ketertarikan kuat pada sektor transportasi, rekayasa sistem, dan transformasi digital untuk meningkatkan efisiensi operasional berbasis data.",
+    "Lulusan S1 Informatika Universitas Ahmad Dahlan dengan spesialisasi Data Science, Large Language Model (LLM), dan pengembangan web Full-Stack. Memiliki ketertarikan kuat pada sektor transportasi, rekayasa sistem, dan transformasi digital untuk meningkatkan efisiensi operasional berbasis data.",
   summaryEn:
     "I am an Informatics graduate specializing in data science with a strong interest in transportation and engineering. Passionate about leveraging data-driven insights and technology to solve real-world problems. Equipped with strong analytical and problem-solving skills, I am eager to contribute to innovative solutions that enhance efficiency, optimize operations, and support sustainability in the transportation sector.",
   thesis:
